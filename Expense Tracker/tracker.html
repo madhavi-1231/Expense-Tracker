@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaction Details</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&display=swap" rel="stylesheet">
+    
+    <style>
+        .header{
+            background-color: #476EF7;;
+            padding-top:15px;
+            margin:0;
+              font-family: "Comfortaa", sans-serif;
+              font-size: medium;
+              color:white;
+              padding-left:25px;
+              padding-top:5px;
+              margin-bottom:9px;
+              align-content: center;
+        }
+        /* .input{
+            height:30px;
+            border-radius:5px;
+          background: white;
+          border:3px solid white;
+            margin-right: 300px;;
+            box-shadow:2px 2px white;
+
+        } */
+         .input {
+    height: 30px;
+    border-radius: 5px;
+    background: white;
+    border: 3px solid white;
+    margin-right: 50px;
+    box-shadow: -3px 3px 6px white;
+    box-shadow: 2px 2px 2px 2px #476EF7 ;/* Left + Bottom shadow */
+    margin-left:10px;
+}
+.transactions{
+    height:150px;
+    width:1000px;
+    border: 2px solid white;;
+    margin-left: 50px;
+    display:flex;
+    flex-direction: row;
+  align-items: center;
+  margin-left: 30px;;
+  box-shadow: 2px 2px 2px 2px #476EF7 ;
+}
+ .add-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #476EF7;
+  color: white;
+  font-size: 24px;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 10px;
+  box-shadow: -3px 3px 6px rgba(0, 0, 0, 0.2); /* Optional: left-bottom shadow */
+  transition: background-color 0.3s;
+}
+
+.add-btn:hover {
+  background-color: #3452c5;
+} 
+.cards{
+    display:flex;
+    flex-direction:row;
+    
+}
+.card{
+    background-color: #3452c5;
+       height:140px;
+    width:100px;
+        margin-left:20px;
+    margin-right:60px;
+    border-radius:7px;
+      box-shadow: 2px 2px 2px 2px #476EF7 ;
+
+}
+.card-body{
+    margin-left:20px;
+    margin-right:20px;
+ 
+}
+
+.amount-display {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* Space between rupee icon and number */
+}
+
+.amount {
+  color: white;
+  font-size: 32px;
+  margin: 0;
+}
+
+
+.comfortaa-text {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: white;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+#id{
+    color:grey;
+}
+table {
+  width: 80%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  font-family: 'Comfortaa', sans-serif;
+  text-align: center;
+    box-shadow:2px 2px 2px 3px #476EF7; ;
+
+  
+}
+
+    </style>
+</head>
+<body>
+    <div class="header">
+        <p class="comfortaa-text">Expense<br>Tracker<img src="D:\Expense Tracker\expense-removebg-preview.png" width="35px"></p>
+    </div>
+    <br>
+    <br>
+    <div class="transactions">
+<input type="number" id="amount" class="input" placeholder="Amount" min="0" step="0.01">
+<input type="date" class="input" id="date">
+<select id="transaction-types" class="input">
+    <option selected>Transaction Type</option>
+    <option value="income">Income</option>
+    <option value="expense">Expense</option>
+    
+      
+</select>
+     <button class="add-btn" onclick=printValues()>+</button>
+    </div>
+    <br>
+    <br>
+    <div class="cards">
+  <div class="card" style="width: 18rem;">
+    <div class="card-body">
+      
+      <!-- Title -->
+      <p class="comfortaa-text">
+        Total Income
+        <img src="D:\Expense Tracker\bag-removebg-preview.png" width="25px">
+      </p>
+
+      <!-- Amount with rupee image -->
+      <div class="amount-display">
+        <img src="D:\Expense Tracker\rupeee-removebg-preview.png" width="35px">
+        <h1 class="amount">0</h1>
+      </div>
+
+    </div>
+  </div>
+  <div class="card" style="width: 18rem;">
+    <div class="card-body">
+      
+      <!-- Title -->
+      <p class="comfortaa-text">
+        Total Expense
+        <img src="D:\Expense Tracker\remain-removebg-preview.png" width="25px">
+      </p>
+
+      <!-- Amount with rupee image -->
+      <div class="amount-display">
+        <img src="D:\Expense Tracker\rupeee-removebg-preview.png" width="35px">
+        <h1 class="amount">0</h1>
+      </div>
+
+    </div>
+  </div>
+  <div class="card" style="width: 18rem;">
+    <div class="card-body">
+      
+      <!-- Title -->
+      <p class="comfortaa-text">
+        Balance
+        <img src="D:\Expense Tracker\sanchi-removebg-preview.png" width="25px">
+      </p>
+
+      <!-- Amount with rupee image -->
+      <div class="amount-display">
+        <img src="D:\Expense Tracker\rupeee-removebg-preview.png" width="35px">
+        <h1 class="amount">0</h1>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+    </div>
+    <br>
+    <br>
+    <br>
+<table id="table"border="1"style="border:1px solid white;">
+  <thead>
+    <tr style="background-color: #3452c5; height: 40px; color: white">
+      <th>Amount</th>
+      <th>Transaction Type</th>
+      <th>Transaction Date</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>10,499</td>
+      <td>Income</td>
+      <td>30-01-2025</td>
+      <td><img src="D:\Expense Tracker\bin.png" width="35px" alt="delete"class="delete-icon"></td>
+    </tr>
+       <tr>
+      <td>10,499</td>
+      <td>Income</td>
+      <td>30-01-2025</td>
+      <td><img src="D:\Expense Tracker\bin.png" width="35px" alt="delete"class="delete-icon"></td>
+    </tr>
+       <tr>
+      <td>10,499</td>
+      <td>Income</td>
+      <td>30-01-2025</td>
+      <td><img src="D:\Expense Tracker\bin.png" width="35px" alt="delete"class="delete-icon"></td>
+    </tr>
+       <tr>
+      <td>10,499</td>
+      <td>Income</td>
+      <td>30-01-2025</td>
+      <td><img src="D:\Expense Tracker\bin.png" width="35px" alt="delete"class="delete-icon"></td>
+    </tr>
+  </tbody>
+</table>
+
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.min.js" integrity="sha384-7qAoOXltbVP82dhxHAUje59V5r2YsVfBafyUDxEdApLPmcdhBPg1DKg1ERo0BZlK" crossorigin="anonymous"></script>
+    <script>
+      let table=document.getElementById('table');
+      // console.log(table);
+    
+      function printValues(){
+    let amountVal=document.getElementsByClassName('input')[0].value;//amount
+let dateVal=document.getElementsByClassName('input')[1].value; //
+let transactionVal=document.getElementsByClassName('input')[2].value;
+let Totalincome=document.getElementsByClassName('amount')[0].innerText;
+let expenseTotal=document.getElementsByClassName('amount')[1].innerText;
+let balance=document.getElementsByClassName('amount')[2].innerText;
+
+
+console.log(Totalincome);
+if(transactionVal=='income'){
+if(Totalincome==0){
+   document.getElementsByClassName('amount')[0].innerText=amountVal;
+}
+else{
+  document.getElementsByClassName('amount')[0].innerText=parseInt(Totalincome)+parseInt(amountVal);
+}
+}
+else if(transactionVal=='expense'){
+  if(expenseTotal==0){
+       document.getElementsByClassName('amount')[1].innerText=amountVal;
+  }
+  else{
+            document.getElementsByClassName('amount')[1].innerText=parseInt(expenseTotal)+parseInt(amountVal);
+
+  }
+}
+ if(balance==0){
+    document.getElementsByClassName('amount')[2].innerText=amountVal;
+ }
+ else{
+      document.getElementsByClassName('amount')[2].innerText=parseInt(Totalincome)-parseInt(amountVal);
+
+ }
+
+let expense=document.getElementsByClassName('amount')[1].innerText;
+
+let row=document.createElement('tr');
+let amountcell=document.createElement('td');
+amountcell.innerText=amountVal;
+let transactioncell=document.createElement('td');
+transactioncell.innerText=transactionVal;
+let datecell=document.createElement('td');
+datecell.innerText=dateVal;
+row.appendChild(amountcell);
+row.appendChild(transactioncell);
+row.appendChild(datecell);
+table.appendChild(row);
+// let bincell=document.createElement("td");
+// let button=document.createElement("button");
+// button.innerText="delete";
+// bincell.appendChild(button);
+// let binImage=document.createElement('img');
+// binImage.src="D:\Expense Tracker\bin.png"
+// binImage.style.width="25px";
+// binImage.style.height="25px;"
+// row.appendChild(bincell);
+let bincell = document.createElement("td");
+
+// Create image element
+let binImage = document.createElement("img");
+binImage.src = "bin.png";  // Use a relative path like this binImage.alt = "Delete";
+binImage.style.width = "35px";
+binImage.style.height = "35px";
+binImage.style.cursor = "pointer";
+binImage.classList.add("delete-icon");
+
+// Optional: Add a click event to delete the row
+binImage.addEventListener("click", function () {
+    row.remove();  // Removes the entire row when the image is clicked
+});
+
+
+bincell.appendChild(binImage);
+row.appendChild(bincell);
+}
+
+let alertmsg=document.getElementsByClassName('btn2');
+alertmsg.onclick=message();
+function message(){
+  alert(`Congratulations You are successfully Login`);
+}
+</script>
+</body>
+</html>

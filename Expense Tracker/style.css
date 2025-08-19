@@ -1,0 +1,103 @@
+.comfortaa-text {
+  /* font-family: "Comfortaa", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400; /* You can change to 300, 500, 700 etc. */
+  /* font-style: normal;
+   display: flex;
+    align-items: center; /* Aligns text and image vertically */
+    /*gap: 10px; */
+      display: flex;
+  align-items: center;
+  font-family: "Comfortaa", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  gap: 2px;
+  white-space: nowrap;
+}
+
+ .circle{
+ height:850px;
+ width:850px;
+ background:#476EF7;
+ border-radius:50%;
+ position:absolute;
+ right:-365px;
+ top:-0px;
+ z-index:1;
+
+ }
+ .heading {
+    display: flex;
+    align-items: center; /* Aligns text and image vertically */
+    gap: 10px; /* Optional: adds space between text and image */
+}
+.btn1{
+    background-color:white;
+    color:#476EF7;
+    margin-top: 35px;
+    margin-left:340px;;
+    padding:5px 15px 5px 15px;
+    border-radius: 5px;;
+
+}
+.home-header{
+    display: flex;
+    flex-direction:row;
+    justify-content:space-between;
+}
+.login{
+    /* background-color:yellow; */
+    height:600px;
+    width:600px;
+    margin-left:200px;
+    text-align:center;
+    display:flex;
+    flex-direction:column;
+    margin-top:150px;
+   
+}
+p{
+    font-size:xx-large;
+}
+.comport{
+         display: flex;
+  align-items: center;
+  font-family: "Comfortaa", sans-serif;
+  font-weight: 900;
+  font-style: normal;
+  gap: 8px; /* Optional spacing between words and image */
+  font-size: 70px;
+  margin-left: 10px;;
+    color:#476EF7;
+}
+.input{
+    width:300px;
+    height:30px;
+    border-radius: 5px ;
+    border:2px solid white;
+    box-shadow: 3px 3px 2px 2px grey;
+}
+/* .btn2{
+   width:70PX;
+      background-color:#476EF7;;
+    color:WHITE;
+    margin-top: 35px;
+    margin-left:340px;;
+    padding:5px 15px 5px 15px;
+    border-radius: 5px;;
+border-radius:2px solid #476EF7;
+margin-right:1000px;
+} */
+ .btn2 {
+  padding: 10px 20px;
+  background-color: #476EF7;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  width:70px;
+  box-shadow:1px 1px 1px 1px #476EF7; ;
+  margin-right:500px;
+
+}
